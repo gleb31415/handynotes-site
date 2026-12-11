@@ -9,6 +9,7 @@
 import { writers as writerStore, samples as sampleStore, wordLanguage } from './store.js';
 import { writerEnvelopeFields, toWire, ADULT_CONSENT_VERSION } from './sync.js';
 import { PLAN_VERSION, PLAN_VERSIONS } from './tasks.js';
+import { isExtraSample } from './extra.js';
 import { UUID_RE } from './util.js';
 import { t } from './i18n.js';
 
@@ -143,7 +144,7 @@ export async function importFile(file) {
       habitual_script: envelope.habitual_script ?? null,
       progress: {
         cursor: 0, written_count: 0, cursor_en: 0, written_count_en: 0,
-        glyph_cursor: 0, glyph_written_count: 0,
+        glyph_cursor: 0, glyph_written_count: 0, extra_cursor: 0, extra_written_count: 0,
         asked_cursive: false, asked_habit: false, started_at: Date.now(), finished_at: null,
       },
     };
@@ -174,8 +175,12 @@ export async function importFile(file) {
     // either (the writing screen steps over such a slot when it gets there).
     // Russian and English words are two deliveries as well, each with its
     // own cursor (`cursor` — Russian, as it always was — and `cursor_en`).
+    // The «Дополнительно» block (extra.js) is one more, with `extra_cursor`:
+    // its words are `prompted_word` too, so they are picked out by prompt id.
     const summary = await sampleStore.summaryForWriter(writerID);
-    const isWord = (s) => !s.sample_type || s.sample_type === 'prompted_word';
+    const isWord = (s) => (!s.sample_type || s.sample_type === 'prompted_word') && !isExtraSample(s);
+    const highestExtra = highestOrder(incoming, isExtraSample);
+    const extraWritten = incoming.filter(isExtraSample).length;
     const highestWord = highestOrder(incoming, (s) => isWord(s) && wordLanguage(s) === 'ru');
     const highestWordEN = highestOrder(incoming, (s) => isWord(s) && wordLanguage(s) === 'en');
     const highestGlyph = highestOrder(incoming, (s) => s.sample_type === 'prompted_glyph' && !s.glyph_targeted);
@@ -186,6 +191,8 @@ export async function importFile(file) {
     writer.progress.written_count_en = Math.max(writer.progress.written_count_en ?? 0, summary.wordsByLang.en);
     writer.progress.glyph_cursor = Math.max(writer.progress.glyph_cursor ?? 0, highestGlyph);
     writer.progress.glyph_written_count = Math.max(writer.progress.glyph_written_count ?? 0, summary.glyphs);
+    writer.progress.extra_cursor = Math.max(writer.progress.extra_cursor ?? 0, highestExtra);
+    writer.progress.extra_written_count = Math.max(writer.progress.extra_written_count ?? 0, extraWritten);
     await writerStore.put(writer);
   }
 

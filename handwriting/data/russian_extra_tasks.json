@@ -1,0 +1,1112 @@
+[
+ {
+  "id": "w001",
+  "kind": "word",
+  "group": "capital",
+  "text": "Ёлка"
+ },
+ {
+  "id": "w002",
+  "kind": "word",
+  "group": "capital",
+  "text": "Ёжик"
+ },
+ {
+  "id": "w003",
+  "kind": "word",
+  "group": "capital",
+  "text": "Ёмкость"
+ },
+ {
+  "id": "w004",
+  "kind": "word",
+  "group": "capital",
+  "text": "Ёршик"
+ },
+ {
+  "id": "w005",
+  "kind": "word",
+  "group": "capital",
+  "text": "Йогурт"
+ },
+ {
+  "id": "w006",
+  "kind": "word",
+  "group": "capital",
+  "text": "Йога"
+ },
+ {
+  "id": "w007",
+  "kind": "word",
+  "group": "capital",
+  "text": "Йемен"
+ },
+ {
+  "id": "w008",
+  "kind": "word",
+  "group": "capital",
+  "text": "Йодный"
+ },
+ {
+  "id": "w009",
+  "kind": "word",
+  "group": "capital",
+  "text": "Хабаровск"
+ },
+ {
+  "id": "w010",
+  "kind": "word",
+  "group": "capital",
+  "text": "Химия"
+ },
+ {
+  "id": "w011",
+  "kind": "word",
+  "group": "capital",
+  "text": "Хлеб"
+ },
+ {
+  "id": "w012",
+  "kind": "word",
+  "group": "capital",
+  "text": "Хурма"
+ },
+ {
+  "id": "w013",
+  "kind": "word",
+  "group": "capital",
+  "text": "Цирк"
+ },
+ {
+  "id": "w014",
+  "kind": "word",
+  "group": "capital",
+  "text": "Цена"
+ },
+ {
+  "id": "w015",
+  "kind": "word",
+  "group": "capital",
+  "text": "Цапля"
+ },
+ {
+  "id": "w016",
+  "kind": "word",
+  "group": "capital",
+  "text": "Цвет"
+ },
+ {
+  "id": "w017",
+  "kind": "word",
+  "group": "capital",
+  "text": "Цюрих"
+ },
+ {
+  "id": "w018",
+  "kind": "word",
+  "group": "capital",
+  "text": "Юпитер"
+ },
+ {
+  "id": "w019",
+  "kind": "word",
+  "group": "capital",
+  "text": "Юмор"
+ },
+ {
+  "id": "w020",
+  "kind": "word",
+  "group": "capital",
+  "text": "Юлия"
+ },
+ {
+  "id": "w021",
+  "kind": "word",
+  "group": "capital",
+  "text": "Юрист"
+ },
+ {
+  "id": "w022",
+  "kind": "word",
+  "group": "capital",
+  "text": "Жизнь"
+ },
+ {
+  "id": "w023",
+  "kind": "word",
+  "group": "capital",
+  "text": "Жара"
+ },
+ {
+  "id": "w024",
+  "kind": "word",
+  "group": "capital",
+  "text": "Жёлудь"
+ },
+ {
+  "id": "w025",
+  "kind": "word",
+  "group": "capital",
+  "text": "Жук"
+ },
+ {
+  "id": "w026",
+  "kind": "word",
+  "group": "capital",
+  "text": "Осень"
+ },
+ {
+  "id": "w027",
+  "kind": "word",
+  "group": "capital",
+  "text": "Облако"
+ },
+ {
+  "id": "w028",
+  "kind": "word",
+  "group": "capital",
+  "text": "Огонь"
+ },
+ {
+  "id": "w029",
+  "kind": "word",
+  "group": "capital",
+  "text": "Орёл"
+ },
+ {
+  "id": "w030",
+  "kind": "word",
+  "group": "capital",
+  "text": "Школа"
+ },
+ {
+  "id": "w031",
+  "kind": "word",
+  "group": "capital",
+  "text": "Шарф"
+ },
+ {
+  "id": "w032",
+  "kind": "word",
+  "group": "capital",
+  "text": "Шёпот"
+ },
+ {
+  "id": "w033",
+  "kind": "word",
+  "group": "capital",
+  "text": "Шум"
+ },
+ {
+  "id": "w034",
+  "kind": "word",
+  "group": "capital",
+  "text": "Щука"
+ },
+ {
+  "id": "w035",
+  "kind": "word",
+  "group": "capital",
+  "text": "Щедрость"
+ },
+ {
+  "id": "w036",
+  "kind": "word",
+  "group": "capital",
+  "text": "Щит"
+ },
+ {
+  "id": "w037",
+  "kind": "word",
+  "group": "capital",
+  "text": "Щёки"
+ },
+ {
+  "id": "w038",
+  "kind": "word",
+  "group": "capital",
+  "text": "Экзамен"
+ },
+ {
+  "id": "w039",
+  "kind": "word",
+  "group": "capital",
+  "text": "Эхо"
+ },
+ {
+  "id": "w040",
+  "kind": "word",
+  "group": "capital",
+  "text": "Эффект"
+ },
+ {
+  "id": "w041",
+  "kind": "word",
+  "group": "capital",
+  "text": "Эпоха"
+ },
+ {
+  "id": "w042",
+  "kind": "word",
+  "group": "capital",
+  "text": "Сфера"
+ },
+ {
+  "id": "w043",
+  "kind": "word",
+  "group": "capital",
+  "text": "Сыр"
+ },
+ {
+  "id": "w044",
+  "kind": "word",
+  "group": "capital",
+  "text": "Свет"
+ },
+ {
+  "id": "w045",
+  "kind": "word",
+  "group": "capital",
+  "text": "Сумма"
+ },
+ {
+  "id": "w046",
+  "kind": "word",
+  "group": "capital",
+  "text": "Еда"
+ },
+ {
+  "id": "w047",
+  "kind": "word",
+  "group": "capital",
+  "text": "Ель"
+ },
+ {
+  "id": "w048",
+  "kind": "word",
+  "group": "capital",
+  "text": "Ещё"
+ },
+ {
+  "id": "w049",
+  "kind": "word",
+  "group": "capital",
+  "text": "Европа"
+ },
+ {
+  "id": "w050",
+  "kind": "word",
+  "group": "capital",
+  "text": "Ночь"
+ },
+ {
+  "id": "w051",
+  "kind": "word",
+  "group": "capital",
+  "text": "Нева"
+ },
+ {
+  "id": "w052",
+  "kind": "word",
+  "group": "capital",
+  "text": "Нуль"
+ },
+ {
+  "id": "w053",
+  "kind": "word",
+  "group": "capital",
+  "text": "Афины"
+ },
+ {
+  "id": "w054",
+  "kind": "word",
+  "group": "capital",
+  "text": "Апрель"
+ },
+ {
+  "id": "w055",
+  "kind": "word",
+  "group": "capital",
+  "text": "Азбука"
+ },
+ {
+  "id": "w056",
+  "kind": "word",
+  "group": "capital",
+  "text": "Байкал"
+ },
+ {
+  "id": "w057",
+  "kind": "word",
+  "group": "capital",
+  "text": "Брат"
+ },
+ {
+  "id": "w058",
+  "kind": "word",
+  "group": "capital",
+  "text": "Белый"
+ },
+ {
+  "id": "w059",
+  "kind": "word",
+  "group": "capital",
+  "text": "Июнь"
+ },
+ {
+  "id": "w060",
+  "kind": "word",
+  "group": "capital",
+  "text": "Искра"
+ },
+ {
+  "id": "w061",
+  "kind": "word",
+  "group": "capital",
+  "text": "Итог"
+ },
+ {
+  "id": "w062",
+  "kind": "word",
+  "group": "capital",
+  "text": "Чай"
+ },
+ {
+  "id": "w063",
+  "kind": "word",
+  "group": "capital",
+  "text": "Чёрный"
+ },
+ {
+  "id": "w064",
+  "kind": "word",
+  "group": "capital",
+  "text": "Число"
+ },
+ {
+  "id": "w065",
+  "kind": "word",
+  "group": "capital",
+  "text": "Январь"
+ },
+ {
+  "id": "w066",
+  "kind": "word",
+  "group": "capital",
+  "text": "Яблоко"
+ },
+ {
+  "id": "w067",
+  "kind": "word",
+  "group": "capital",
+  "text": "Ящик"
+ },
+ {
+  "id": "w068",
+  "kind": "word",
+  "group": "capital",
+  "text": "Физика"
+ },
+ {
+  "id": "w069",
+  "kind": "word",
+  "group": "capital",
+  "text": "Февраль"
+ },
+ {
+  "id": "w070",
+  "kind": "word",
+  "group": "capital",
+  "text": "Фонарь"
+ },
+ {
+  "id": "w071",
+  "kind": "word",
+  "group": "capital",
+  "text": "Фрукт"
+ },
+ {
+  "id": "w072",
+  "kind": "word",
+  "group": "caps",
+  "text": "ВЫВОД"
+ },
+ {
+  "id": "w073",
+  "kind": "word",
+  "group": "caps",
+  "text": "ОБЪЁМ"
+ },
+ {
+  "id": "w074",
+  "kind": "word",
+  "group": "caps",
+  "text": "ПЛОЩАДЬ"
+ },
+ {
+  "id": "w075",
+  "kind": "word",
+  "group": "caps",
+  "text": "ФУНКЦИЯ"
+ },
+ {
+  "id": "w076",
+  "kind": "word",
+  "group": "caps",
+  "text": "ЭКЗАМЕН"
+ },
+ {
+  "id": "w077",
+  "kind": "word",
+  "group": "caps",
+  "text": "ЮНОСТЬ"
+ },
+ {
+  "id": "w078",
+  "kind": "word",
+  "group": "caps",
+  "text": "ЖУРНАЛ"
+ },
+ {
+  "id": "w079",
+  "kind": "word",
+  "group": "caps",
+  "text": "ХИМИЯ"
+ },
+ {
+  "id": "w080",
+  "kind": "word",
+  "group": "caps",
+  "text": "ШКОЛА"
+ },
+ {
+  "id": "w081",
+  "kind": "word",
+  "group": "caps",
+  "text": "ГЕРОЙ"
+ },
+ {
+  "id": "w082",
+  "kind": "word",
+  "group": "caps",
+  "text": "ЁЛКА"
+ },
+ {
+  "id": "w083",
+  "kind": "word",
+  "group": "caps",
+  "text": "ДАНО"
+ },
+ {
+  "id": "w084",
+  "kind": "word",
+  "group": "caps",
+  "text": "ОТВЕТ"
+ },
+ {
+  "id": "w085",
+  "kind": "word",
+  "group": "caps",
+  "text": "РЕШЕНИЕ"
+ },
+ {
+  "id": "w086",
+  "kind": "word",
+  "group": "caps",
+  "text": "НАЙТИ"
+ },
+ {
+  "id": "w087",
+  "kind": "word",
+  "group": "caps",
+  "text": "ВНИМАНИЕ"
+ },
+ {
+  "id": "w088",
+  "kind": "word",
+  "group": "caps",
+  "text": "МГУ"
+ },
+ {
+  "id": "w089",
+  "kind": "word",
+  "group": "caps",
+  "text": "СССР"
+ },
+ {
+  "id": "w090",
+  "kind": "word",
+  "group": "caps",
+  "text": "ЕГЭ"
+ },
+ {
+  "id": "w091",
+  "kind": "word",
+  "group": "caps",
+  "text": "ОГЭ"
+ },
+ {
+  "id": "w092",
+  "kind": "word",
+  "group": "caps",
+  "text": "ГОСТ"
+ },
+ {
+  "id": "w093",
+  "kind": "word",
+  "group": "caps",
+  "text": "ВУЗ"
+ },
+ {
+  "id": "w094",
+  "kind": "word",
+  "group": "yo",
+  "text": "ёжик"
+ },
+ {
+  "id": "w095",
+  "kind": "word",
+  "group": "yo",
+  "text": "ёмкий"
+ },
+ {
+  "id": "w096",
+  "kind": "word",
+  "group": "yo",
+  "text": "лёд"
+ },
+ {
+  "id": "w097",
+  "kind": "word",
+  "group": "yo",
+  "text": "мёд"
+ },
+ {
+  "id": "w098",
+  "kind": "word",
+  "group": "yo",
+  "text": "тётя"
+ },
+ {
+  "id": "w099",
+  "kind": "word",
+  "group": "yo",
+  "text": "берёза"
+ },
+ {
+  "id": "w100",
+  "kind": "word",
+  "group": "yo",
+  "text": "ребёнок"
+ },
+ {
+  "id": "w101",
+  "kind": "word",
+  "group": "yo",
+  "text": "клён"
+ },
+ {
+  "id": "w102",
+  "kind": "word",
+  "group": "yo",
+  "text": "самолёт"
+ },
+ {
+  "id": "w103",
+  "kind": "word",
+  "group": "yo",
+  "text": "зелёный"
+ },
+ {
+  "id": "w104",
+  "kind": "word",
+  "group": "yo",
+  "text": "счёт"
+ },
+ {
+  "id": "w105",
+  "kind": "word",
+  "group": "yo",
+  "text": "её"
+ },
+ {
+  "id": "w106",
+  "kind": "word",
+  "group": "yo",
+  "text": "своё"
+ },
+ {
+  "id": "w107",
+  "kind": "word",
+  "group": "yo",
+  "text": "объём"
+ },
+ {
+  "id": "w108",
+  "kind": "word",
+  "group": "yo",
+  "text": "бельё"
+ },
+ {
+  "id": "w109",
+  "kind": "word",
+  "group": "yo",
+  "text": "всё"
+ },
+ {
+  "id": "w110",
+  "kind": "word",
+  "group": "yo",
+  "text": "подъёмный"
+ },
+ {
+  "id": "w111",
+  "kind": "word",
+  "group": "ef",
+  "text": "фото"
+ },
+ {
+  "id": "w112",
+  "kind": "word",
+  "group": "ef",
+  "text": "кофе"
+ },
+ {
+  "id": "w113",
+  "kind": "word",
+  "group": "ef",
+  "text": "шарф"
+ },
+ {
+  "id": "w114",
+  "kind": "word",
+  "group": "ef",
+  "text": "график"
+ },
+ {
+  "id": "w115",
+  "kind": "word",
+  "group": "ef",
+  "text": "афиша"
+ },
+ {
+  "id": "w116",
+  "kind": "word",
+  "group": "ef",
+  "text": "эффект"
+ },
+ {
+  "id": "w117",
+  "kind": "word",
+  "group": "ef",
+  "text": "фрукт"
+ },
+ {
+  "id": "w118",
+  "kind": "word",
+  "group": "ef",
+  "text": "сфера"
+ },
+ {
+  "id": "w119",
+  "kind": "word",
+  "group": "ef",
+  "text": "алфавит"
+ },
+ {
+  "id": "w120",
+  "kind": "word",
+  "group": "ef",
+  "text": "туфли"
+ },
+ {
+  "id": "w121",
+  "kind": "word",
+  "group": "ef",
+  "text": "жираф"
+ },
+ {
+  "id": "w122",
+  "kind": "word",
+  "group": "ef",
+  "text": "картофель"
+ },
+ {
+  "id": "w123",
+  "kind": "word",
+  "group": "ef",
+  "text": "лифт"
+ },
+ {
+  "id": "w124",
+  "kind": "word",
+  "group": "ef",
+  "text": "функция"
+ },
+ {
+  "id": "w125",
+  "kind": "word",
+  "group": "ef",
+  "text": "шкаф"
+ },
+ {
+  "id": "w126",
+  "kind": "word",
+  "group": "iy",
+  "text": "йод"
+ },
+ {
+  "id": "w127",
+  "kind": "word",
+  "group": "iy",
+  "text": "йогурт"
+ },
+ {
+  "id": "w128",
+  "kind": "word",
+  "group": "iy",
+  "text": "край"
+ },
+ {
+  "id": "w129",
+  "kind": "word",
+  "group": "iy",
+  "text": "мой"
+ },
+ {
+  "id": "w130",
+  "kind": "word",
+  "group": "iy",
+  "text": "музей"
+ },
+ {
+  "id": "w131",
+  "kind": "word",
+  "group": "iy",
+  "text": "синий"
+ },
+ {
+  "id": "w132",
+  "kind": "word",
+  "group": "iy",
+  "text": "новый"
+ },
+ {
+  "id": "w133",
+  "kind": "word",
+  "group": "iy",
+  "text": "буйный"
+ },
+ {
+  "id": "w134",
+  "kind": "word",
+  "group": "iy",
+  "text": "чайник"
+ },
+ {
+  "id": "w135",
+  "kind": "word",
+  "group": "iy",
+  "text": "война"
+ },
+ {
+  "id": "w136",
+  "kind": "word",
+  "group": "iy",
+  "text": "стройка"
+ },
+ {
+  "id": "w137",
+  "kind": "word",
+  "group": "iy",
+  "text": "майка"
+ },
+ {
+  "id": "w138",
+  "kind": "word",
+  "group": "iy",
+  "text": "лейка"
+ },
+ {
+  "id": "w139",
+  "kind": "word",
+  "group": "iy",
+  "text": "улей"
+ },
+ {
+  "id": "w140",
+  "kind": "word",
+  "group": "iy",
+  "text": "зайчик"
+ },
+ {
+  "id": "w141",
+  "kind": "word",
+  "group": "iy",
+  "text": "свойство"
+ },
+ {
+  "id": "w142",
+  "kind": "word",
+  "group": "iy",
+  "text": "линейный"
+ },
+ {
+  "id": "w143",
+  "kind": "word",
+  "group": "iy",
+  "text": "бойкий"
+ },
+ {
+  "id": "w144",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Дано"
+ },
+ {
+  "id": "w145",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Найти"
+ },
+ {
+  "id": "w146",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Решение"
+ },
+ {
+  "id": "w147",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Ответ"
+ },
+ {
+  "id": "w148",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Задача"
+ },
+ {
+  "id": "w149",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Пример"
+ },
+ {
+  "id": "w150",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Доказательство"
+ },
+ {
+  "id": "w151",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Определение"
+ },
+ {
+  "id": "w152",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Теорема"
+ },
+ {
+  "id": "w153",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Следствие"
+ },
+ {
+  "id": "w154",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Замечание"
+ },
+ {
+  "id": "w155",
+  "kind": "word",
+  "group": "notebook",
+  "text": "Упражнение"
+ },
+ {
+  "id": "p01",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Ёжик нашёл гриб под ёлкой"
+ },
+ {
+  "id": "p02",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Юля пьёт кофе в Цюрихе"
+ },
+ {
+  "id": "p03",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Хабаровск стоит на Амуре"
+ },
+ {
+  "id": "p04",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Щука живёт в Оке и Волге"
+ },
+ {
+  "id": "p05",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Эхо гуляет в Эрмитаже"
+ },
+ {
+  "id": "p06",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Фёдор купил шарф и туфли"
+ },
+ {
+  "id": "p07",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Йогурт стоит в холодильнике"
+ },
+ {
+  "id": "p08",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Жёлтый лист упал на скамейку"
+ },
+ {
+  "id": "p09",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Цапля ловит рыбу в пруду"
+ },
+ {
+  "id": "p10",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Шёпот Ольги слышен в зале"
+ },
+ {
+  "id": "p11",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Найдём объём этой фигуры"
+ },
+ {
+  "id": "p12",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Ответ записан в тетради Ильи"
+ },
+ {
+  "id": "p13",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Дано треугольник АБВ"
+ },
+ {
+  "id": "p14",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Чёрный чай с мёдом и лимоном"
+ },
+ {
+  "id": "p15",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Байкал самое глубокое озеро"
+ },
+ {
+  "id": "p16",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Эффект заметен уже в феврале"
+ },
+ {
+  "id": "p17",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Учёный изучает свойства функций"
+ },
+ {
+  "id": "p18",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Зелёный клён растёт у школы"
+ },
+ {
+  "id": "p19",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "В субботу Юрий едет в Омск"
+ },
+ {
+  "id": "p20",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Ещё одна задача по физике"
+ },
+ {
+  "id": "p21",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Мой край красив в январе"
+ },
+ {
+  "id": "p22",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Самолёт летит над Европой"
+ },
+ {
+  "id": "p23",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Новый музей открыт с июня"
+ },
+ {
+  "id": "p24",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Ребёнок ест яблоко и хурму"
+ },
+ {
+  "id": "p25",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Фонарь освещает пустой двор"
+ },
+ {
+  "id": "p26",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Сергей Щукин собирал картины"
+ },
+ {
+  "id": "p27",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Тётя Ася варит вкусный борщ"
+ },
+ {
+  "id": "p28",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Итог урока подвёл Эдуард"
+ },
+ {
+  "id": "p29",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Вечером Ксюша читает Чехова"
+ },
+ {
+  "id": "p30",
+  "kind": "phrase",
+  "group": "phrase",
+  "text": "Ёлку украсили к Новому году"
+ }
+]

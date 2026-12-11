@@ -220,6 +220,7 @@ li { margin-bottom: 6px; }
 .track-count b { color: var(--ink); }
 /* Символы — своим цветом, чтобы две полосы не читались как одна. */
 .track.glyphs .bar span { background: var(--ok); }
+.track.extra .bar span { background: var(--warn); }
 
 .writer-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .writer-actions .btn { flex: 1 1 auto; min-width: 104px; font-size: 14px; }
@@ -356,6 +357,17 @@ li { margin-bottom: 6px; }
   box-shadow: var(--shadow);
   overflow: hidden;
 }
+/* Фраза «Дополнительно» пишется в одну строку: лист широкий и низкий,
+   чтобы разлиновка (доли высоты листа, ink.js) была строкой тетради,
+   а не одним крупным словом. */
+body[data-mode="extra"][data-kind="phrase"] .sheet-wrap {
+  flex: 0 0 auto;
+  min-height: 0;
+  aspect-ratio: 7 / 1;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+body[data-mode="extra"][data-kind="phrase"] .prompt-word { font-size: 30px; }
 #ink {
   position: absolute;
   inset: 0;
@@ -515,7 +527,8 @@ html:not([lang="en"]) .boot-en { display: none; }
   gap: 6px 14px;
   padding: 8px 12px 0;
 }
-body[data-mode="glyphs"] .write-strip { display: none; }
+body[data-mode="glyphs"] .write-strip,
+body[data-mode="extra"] .write-strip { display: none; }
 .community-mini {
   display: inline-flex;
   align-items: center;

@@ -12,6 +12,10 @@
 //     is a page-wide pick (`state.collectLang`, meta `collect_lang`, default
 //     `?lang=` then the interface language) and each writer records the one
 //     they write in as `task_language`, which travels in the upload envelope;
+//   * 'extra'  — the «Дополнительно» block (extra.js): capitals, words in
+//     capitals, ё/ф/й, notebook words and one-line phrases, always Russian,
+//     `progress.extra_cursor`, draft `draft:<id>:extra`. A phrase is written
+//     on a wide low sheet (`body[data-kind="phrase"]`);
 //   * 'glyphs' — math symbols (glyphs.js), `progress.glyph_cursor`, draft
 //     `draft:<id>:glyphs`. A glyph run can also be TARGETED: a short queue of
 //     symbols the compose screen found missing, written out of turn without
@@ -33,6 +37,7 @@ import { InkSheet } from './ink.js';
 import { SyncEngine, SERVER, GLYPH_CONSENT_VERSION, ADULT_CONSENT_VERSION, consentCovers, consentAllowsUpload } from './sync.js';
 import { exportWriter, exportAll, deliver, importFile, APP_VERSION } from './exchange.js';
 import { loadGlyphCorpus, buildGlyphDelivery, drawGlyphTemplate, GLYPH_PLAN_VERSION } from './glyphs.js';
+import { loadExtraRows, buildExtraDelivery } from './extra.js';
 import { t, tn, getLang, bindLangToggles, QUERY_LANG } from './i18n.js';
 import { Community, GOAL_WORDS, roundFor } from './community.js';
 
@@ -68,8 +73,12 @@ const state = {
   /// own total is what their progress is measured against.
   deliveryTotals: new Map(),
 
-  /// 'words' | 'glyphs' — which delivery the writing screen is walking.
+  /// 'words' | 'extra' | 'glyphs' — which delivery the writing screen is walking.
   mode: 'words',
+  /// The «Дополнительно» block (null when its file failed to load) and the
+  /// active writer's delivery of it.
+  extraRows: null,
+  extraDelivery: [],
   /// The math-glyph corpus (null until loaded, or when it failed to load —
   /// then everything symbol-related says so instead of breaking the words).
   glyphCorpus: null,
@@ -127,6 +136,8 @@ async function boot() {
     // every writer's symbol progress, so it loads at boot too — but a failure
     // here must never stop word collection.
     state.glyphCorpus = await loadGlyphCorpus().catch(() => null);
+    // The extra block is optional too: without it the button is disabled.
+    state.extraRows = await loadExtraRows().catch(() => null);
     state.templateOn = await meta.get('glyph_template', true) !== false;
     state.writers = await writerStore.all();
     await refreshPendingCounts();
@@ -161,6 +172,8 @@ async function boot() {
         if (state.glyphCorpus) {
           await openWriting('glyphs', { target: resumeMode.target ?? null });
         }
+      } else if (resumeMode?.mode === 'extra') {
+        if (state.extraRows) await openWriting('extra');
       } else {
         await openWriting('words');
       }
@@ -385,6 +398,8 @@ function writerCard(writer) {
   const total = deliveryTotalFor(writer.writer_id, lang) || rowsFor(lang)?.length || 0;
   const glyphCursor = writer.progress?.glyph_cursor ?? 0;
   const glyphTotal = glyphDeliveryTotalFor(writer.writer_id);
+  const extraTotal = state.extraRows?.length ?? null;
+  const extraCursor = Math.min(writer.progress?.extra_cursor ?? 0, extraTotal ?? 0);
   const finished = writer.progress?.finished_at;
   const words = summary.wordsByLang[lang] ?? 0;
   const goal = GOAL_WORDS[lang];
@@ -404,6 +419,7 @@ function writerCard(writer) {
       <div class="tracks">
         ${progressTrack(t('card.words'), cursor, total)}
         ${progressTrack(t('card.symbols'), Math.min(glyphCursor, glyphTotal ?? glyphCursor), glyphTotal, 'glyphs')}
+        ${progressTrack(t('card.extraTrack'), extraCursor, extraTotal, 'extra')}
       </div>
       <div class="writer-stats">
         <span>${boldCount(tn('n.words', words), words)}</span>
@@ -413,6 +429,7 @@ function writerCard(writer) {
       </div>
       <div class="writer-actions">
         <button class="btn primary" data-action="write">${escapeHtml(cursor > 0 ? t('card.continue') : t('card.start'))}</button>
+        <button class="btn" data-action="extra" ${state.extraRows ? '' : 'disabled'}>${escapeHtml(t('card.extra'))}</button>
         <button class="btn" data-action="glyphs" ${state.glyphCorpus ? '' : 'disabled'}>${escapeHtml(t('card.glyphs'))}</button>
         <button class="btn" data-action="compose">${escapeHtml(t('card.compose'))}</button>
         <button class="btn" data-action="export">${escapeHtml(t('card.export'))}</button>
@@ -688,6 +705,8 @@ async function addWriter() {
       written_count_en: 0,
       glyph_cursor: 0,
       glyph_written_count: 0,
+      extra_cursor: 0,
+      extra_written_count: 0,
       asked_cursive: false,
       asked_habit: false,
       started_at: Date.now(),
@@ -716,6 +735,7 @@ async function activateWriter(writerID, { navigate = true } = {}) {
   state.counts = tierCounts(state.delivery);
   state.deliveryTotals.set(`${writerID}:${lang}`, state.delivery.length);
   state.glyphDelivery = state.glyphCorpus ? buildGlyphDelivery(writerID, state.glyphCorpus) : [];
+  state.extraDelivery = state.extraRows ? buildExtraDelivery(writerID, state.extraRows) : [];
   if (state.glyphCorpus) state.glyphDeliveryTotals.set(writerID, state.glyphDelivery.length);
 
   if (navigate) {
@@ -751,6 +771,29 @@ async function openGlyphs(writerID, { target = null } = {}) {
   if (!hasFullConsent(state.active)) {
     state.afterConsent = go;
     state.consentBack = target ? 'compose' : 'roster';
+    showConsent();
+    return;
+  }
+  await go();
+}
+
+/// The «Дополнительно» block for a writer, behind the same consent gate as
+/// words and symbols.
+async function openExtra(writerID) {
+  await activateWriter(writerID, { navigate: false });
+  if (!state.active) return;
+  if (!state.extraRows) {
+    state.extraRows = await loadExtraRows().catch(() => null);
+    if (!state.extraRows) {
+      toast(t('extra.loadFailed'), true);
+      return;
+    }
+    await activateWriter(writerID, { navigate: false });
+  }
+  const go = () => openWriting('extra');
+  if (!hasFullConsent(state.active)) {
+    state.afterConsent = go;
+    state.consentBack = 'roster';
     showConsent();
     return;
   }
@@ -833,7 +876,17 @@ function glyphCategoryTitle(category) {
 
 function currentTask() {
   if (state.mode === 'glyphs') return currentGlyphTask();
+  if (state.mode === 'extra') return state.extraDelivery[extraCursor(state.active)] ?? null;
   return state.delivery[wordCursor(state.active)] ?? null;
+}
+
+function extraCursor(writer) {
+  return writer?.progress?.extra_cursor ?? 0;
+}
+
+function advanceExtraCursor(writer, { written }) {
+  writer.progress.extra_cursor = extraCursor(writer) + 1;
+  if (written) writer.progress.extra_written_count = (writer.progress.extra_written_count ?? 0) + 1;
 }
 
 function currentGlyphTask() {
@@ -901,7 +954,7 @@ async function persistWriteMode() {
 
 async function openWriting(mode = 'words', { target = null } = {}) {
   if (!state.active) return;
-  state.mode = mode === 'glyphs' ? 'glyphs' : 'words';
+  state.mode = mode === 'glyphs' || mode === 'extra' ? mode : 'words';
   // The writer's collection language is the one they write words in now.
   if (state.mode === 'words' && state.active.task_language !== state.collectLang) {
     state.active.task_language = state.collectLang;
@@ -958,9 +1011,14 @@ async function renderTask() {
   document.body.dataset.mode = state.mode;
   updateCollectToggles();
   renderCommunityMini();
-  if (state.mode === 'glyphs') return renderGlyphTask();
+  if (state.mode === 'glyphs') {
+    delete document.body.dataset.kind;
+    return renderGlyphTask();
+  }
 
   resetGlyphPrompt();
+  if (state.mode === 'extra') return renderExtraTask();
+  delete document.body.dataset.kind;
   const task = currentTask();
   const total = state.delivery.length;
   const cursor = wordCursor(state.active);
@@ -997,6 +1055,49 @@ async function renderTask() {
     inPacket: (cursor % PACKET_SIZE) + 1,
     packetSize: PACKET_SIZE,
   });
+  el('btn-skip').disabled = false;
+  onInkChange();
+  return true;
+}
+
+/// One task of the «Дополнительно» block. A phrase switches the sheet to
+/// its wide, low shape (CSS `body[data-kind="phrase"]`); the sheet is resized
+/// before anything is drawn, and a sample's space is frozen at its first
+/// point anyway (ink.js), so the switch never rewrites recorded ink.
+function renderExtraTask() {
+  const task = currentTask();
+  const total = state.extraDelivery.length;
+  const cursor = extraCursor(state.active);
+  const prompt = el('prompt-word');
+  prompt.lang = 'ru';
+  document.body.dataset.kind = task?.kind ?? 'word';
+  state.sheet?.resize();
+
+  if (!task) {
+    prompt.textContent = t('extra.allDone');
+    prompt.lang = getLang();
+    el('prompt-hint').textContent = t('extra.allDoneHint');
+    el('write-counter').textContent = `${total} / ${total}`;
+    el('progress-fill').style.width = '100%';
+    el('btn-save').disabled = true;
+    el('btn-skip').disabled = true;
+    el('stage-label').textContent = t('extra.stage');
+    el('sheet-hint').textContent = t('write.sheetWord');
+    return true;
+  }
+
+  prompt.textContent = task.text;
+  // The dots of ё and the breve of й are what these words are for: asked
+  // for wherever the letter occurs, not only in their own groups.
+  const hints = [t(`extra.hint.${task.group}`)];
+  const lower = task.text.toLowerCase();
+  if (task.group !== 'yo' && lower.includes('ё')) hints.push(t('extra.hint.yo'));
+  if (task.group !== 'iy' && lower.includes('й')) hints.push(t('extra.hint.iy'));
+  el('prompt-hint').textContent = hints.join(' · ');
+  el('sheet-hint').textContent = task.kind === 'phrase' ? t('extra.sheetPhrase') : t('write.sheetWord');
+  el('write-counter').textContent = `${cursor + 1} / ${total}`;
+  el('progress-fill').style.width = `${(cursor / total) * 100}%`;
+  el('stage-label').textContent = t('extra.stage');
   el('btn-skip').disabled = false;
   onInkChange();
   return true;
@@ -1189,6 +1290,7 @@ const scheduleDraftSave = debounce(() => { saveDraft(); }, 400);
 /// own, symbols theirs, and a targeted run yet another — it must leave the
 /// half-written symbol at the cursor alone.
 function draftKey(writerID = state.active?.writer_id) {
+  if (state.mode === 'extra') return `draft:${writerID}:extra`;
   if (state.mode !== 'glyphs') return state.collectLang === 'en' ? `draft:${writerID}:en` : `draft:${writerID}`;
   return state.target ? `draft:${writerID}:glyphs:target` : `draft:${writerID}:glyphs`;
 }
@@ -1241,6 +1343,21 @@ async function restoreDraft() {
 /// symbol is the same record with its own prompt, group and three extra
 /// fields (SPEC «Samples for glyphs»).
 function taskFields(task) {
+  if (state.mode === 'extra') {
+    // `ru_extra_v1/<id>` tells these apart from the core on the server; the
+    // server keeps `word_group` only for the core tiers, so the group lives
+    // on in the prompt id and the file. A phrase is not one word.
+    return {
+      label: task.text,
+      prompt_id: task.prompt_id,
+      language: 'ru',
+      is_dictionary_word: task.kind === 'word',
+      sample_type: task.kind === 'phrase' ? 'prompted_phrase' : 'prompted_word',
+      task_index: task.task_index,
+      word_group: task.word_group,
+      order: task.order,
+    };
+  }
   if (state.mode !== 'glyphs') {
     // `prompt_id` is '<plan>/<task_index>' of the task's own language
     // ('ru_core_v1/…' | 'en_core_v1/…', tasks.js).
@@ -1353,6 +1470,8 @@ async function storeSample(writer, task, capture) {
     if (state.target) state.target.index += 1;
     else writer.progress.glyph_cursor = (writer.progress.glyph_cursor ?? 0) + 1;
     writer.progress.glyph_written_count = (writer.progress.glyph_written_count ?? 0) + 1;
+  } else if (state.mode === 'extra') {
+    advanceExtraCursor(writer, { written: true });
   } else {
     advanceWordCursor(writer, { written: true }, fields.language);
   }
@@ -1381,6 +1500,8 @@ async function skipTask() {
     if (state.mode === 'glyphs') {
       if (state.target) state.target.index += 1;
       else writer.progress.glyph_cursor = (writer.progress.glyph_cursor ?? 0) + 1;
+    } else if (state.mode === 'extra') {
+      advanceExtraCursor(writer, { written: false });
     } else {
       advanceWordCursor(writer, { written: false });
     }
@@ -1664,6 +1785,7 @@ function bindChrome() {
     switch (button.dataset.action) {
       case 'write': await activateWriter(writerID); break;
       case 'glyphs': await openGlyphs(writerID); break;
+      case 'extra': await openExtra(writerID); break;
       case 'compose': await openCompose(writerID); break;
       case 'export': await runExport(writerID); break;
       case 'finish': await finishWriter(writerID); break;

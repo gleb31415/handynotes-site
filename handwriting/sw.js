@@ -15,7 +15,7 @@
 // Bump CACHE when any shell file changes — the old cache is dropped wholesale
 // on activate, which is the only reliable way to retire a stale module graph.
 
-const CACHE = 'noto-collect-v11';
+const CACHE = 'noto-collect-v12';
 
 const SHELL = [
   './',
@@ -38,9 +38,11 @@ const SHELL = [
   './js/compose.js',
   './js/textink.js',
   './js/compose-ui.js',
+  './js/extra.js',
   './data/russian_core_tasks.json',
   './data/english_core_tasks.json',
   './data/math_glyphs.json',
+  './data/russian_extra_tasks.json',
   './vendor/katex/katex.mjs',
   './vendor/katex/katex.min.css',
   './vendor/katex/fonts/KaTeX_AMS-Regular.woff2',
